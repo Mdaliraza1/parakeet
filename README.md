@@ -8,7 +8,7 @@ suggests answers as they stream in, and writes a summary afterwards.
 Needs Docker only.
 
 1. Copy `.env.example` to `.env` and set `JWT_SECRET` (the file shows how to generate one).
-2. Add at least one provider key, or keep `ENABLE_DEMO_PROVIDER=true` to try it with canned text.
+2. Set `OPENAI_API_KEY`. To try the app with canned text instead, set `ENABLE_DEMO_PROVIDER=true`.
 3. `docker compose up --build`, then open http://localhost:5173.
 
 After changing `.env` or backend code, run `docker compose up -d --build`. Web changes reload by
@@ -35,6 +35,9 @@ only where AI help is allowed.
 
 InterviewPilot is an ordinary window: anyone you share it or your whole screen with can see it.
 
+There is also a [Windows desktop app](desktop/README.md): a floating overlay that hears any calling
+app without a share window.
+
 ## Layout
 
 - `backend/app/ai/` provider adapters behind one interface (`base.py`), chosen in `registry.py`
@@ -43,6 +46,7 @@ InterviewPilot is an ordinary window: anyone you share it or your whole screen w
   larger ones by hybrid search (pgvector plus Postgres full text)
 - `backend/app/worker.py` background jobs (arq)
 - `web/` React app
+- `desktop/` Windows app (Electron), which reuses modules from `web/src`
 
 ## Test
 

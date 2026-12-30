@@ -123,8 +123,8 @@ export function Documents() {
           </label>
           <button disabled={busy}>{busy ? "Reading…" : "Add document"}</button>
           <small className="muted">
-            Only the text is stored. It is sent to your AI provider when a session uses it, and to
-            OpenAI or Gemini for search if you have set one of those keys.
+            Only the text is stored. It is sent to your AI provider for search and when a session uses
+            it.
           </small>
         </form>
       </section>

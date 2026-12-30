@@ -98,7 +98,7 @@ export function Sessions() {
             ))}
             <Link to="/documents">Add a resume or job description</Link>
           </fieldset>
-          {providers && providers.chat.length > 0 && (
+          {providers && providers.chat.length > 1 && (
             <label>
               AI provider
               <select name="provider" defaultValue={providers.default ?? undefined}>
@@ -111,7 +111,7 @@ export function Sessions() {
             </label>
           )}
           {providers?.chat.length === 0 && (
-            <p className="error">No AI provider is configured. Add an API key to .env.</p>
+            <p className="error">OpenAI is not set up. Add OPENAI_API_KEY to .env.</p>
           )}
           <button disabled={busy || !providers?.chat.length}>Start session</button>
         </form>

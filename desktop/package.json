@@ -1,0 +1,41 @@
+{
+  "name": "interviewpilot-desktop",
+  "productName": "InterviewPilot",
+  "version": "0.1.0",
+  "description": "InterviewPilot overlay for Windows",
+  "author": "InterviewPilot",
+  "private": true,
+  "type": "module",
+  "main": "dist/app/main.cjs",
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "build": "vite build && node build.mjs",
+    "start": "npm run build && electron .",
+    "dist": "npm run typecheck && npm run build && electron-builder --win"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "app.interviewpilot.desktop",
+    "directories": { "output": "dist/installer", "buildResources": "assets" },
+    "files": ["dist/app/**", "assets/icon.png", "package.json"],
+    "win": { "target": "nsis", "icon": "assets/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "publish": null
+  }
+}

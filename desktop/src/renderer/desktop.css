@@ -1,0 +1,40 @@
+/* Loaded after the web app's styles.css, whose colours and controls it reuses. */
+html, body, #root { height: 100%; }
+#root { display: flex; flex-direction: column; font-size: 0.9rem; }
+.body { flex: 1; min-height: 0; overflow-y: auto; }
+.body[hidden] { display: none; }
+.page { padding: 0.75rem; width: 100%; }
+.narrow { padding-top: 2rem; }
+h1 { font-size: 1.15rem; }
+.compact { margin: 0; font-size: 0.85rem; }
+
+.titlebar { app-region: drag; user-select: none; background: var(--card); border-bottom: 1px solid var(--line); padding: 0.4rem 0.5rem 0.4rem 0.75rem; }
+.titlebar .row { align-items: center; }
+.titlebar button, .titlebar input { app-region: no-drag; }
+.titlebar button { background: transparent; color: var(--text); border: 0; padding: 0.2rem 0.5rem; }
+.titlebar button:hover { background: var(--line); }
+.controls { display: flex; align-items: center; min-width: 0; }
+.controls input[type="range"] { width: 72px; min-width: 40px; padding: 0; accent-color: var(--accent); }
+.status { font-size: 0.75rem; color: var(--muted); flex-wrap: wrap; gap: 0 0.5rem; }
+.titlebar .badge { font-size: 0.75rem; padding: 0.1rem 0.5rem; border: 1px solid var(--line); }
+.titlebar .badge.on { color: var(--accent); border-color: var(--accent); }
+
+nav { display: flex; align-items: center; gap: 0.75rem; padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--line); }
+nav .muted { margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav button { padding: 0.2rem 0.5rem; flex-shrink: 0; }
+
+.phases { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.phase { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0.1rem 0.6rem; }
+.phase.busy { color: var(--accent); border-color: var(--accent); }
+.phase.busy::before { content: "● "; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .phase.busy::before { animation: none; } }
+summary { font-weight: 600; cursor: pointer; }
+.transcript { max-height: 30vh; }
+.shortcut { margin-top: 0.6rem; }
+
+.banner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem 0.75rem; font-size: 0.85rem; border-bottom: 3px solid; }
+.banner.on { color: var(--accent); }
+.banner.off { color: var(--error); }
+.banner button { flex-shrink: 0; }
+.note { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
